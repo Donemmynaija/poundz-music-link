@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Donemmynaija Digital Broadcast">
   <meta name="developer" content="Donemmynaija Digital Broadcast">
-  <title>Yank - Choose your preferred music service | Donemmynaija Digital Broadcast</title>
+  <title>Yank - Smart Link &amp; Stream Promotion | Donemmynaija Digital Broadcast</title>
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,17 +16,17 @@
   <!-- Blurred Ambient Background -->
   <div class="Donemmynaija_ambient_bg"></div>
 
-  <!-- Main Smart Link Container -->
+  <!-- Main Smart Link & Campaign Container -->
   <main class="Donemmynaija_smart_link_wrapper">
     <div class="Donemmynaija_smart_card">
 
-      <!-- Top Autoplay YouTube Video Container ("Yenk" by Poundz Muzik) -->
-      <div class="Donemmynaija_cover_container" id="Donemmynaija_videoStage" title="Yenk - Poundz Muzik">
+      <!-- Top Autoplay YouTube Video Container -->
+      <div class="Donemmynaija_cover_container" id="Donemmynaija_videoStage" title="Yenk Official Audio">
         <div class="Donemmynaija_yt_embed_wrap" id="Donemmynaija_ytPlayerWrap">
           <div id="Donemmynaija_ytPlayer"></div>
         </div>
 
-        <!-- Overlay Controls (Play/Pause + Mute/Unmute for browser autoplay policy) -->
+        <!-- Overlay Controls -->
         <div class="Donemmynaija_cover_overlay" id="Donemmynaija_videoOverlay">
           <button type="button" class="Donemmynaija_play_circle" id="Donemmynaija_videoToggleBtn" aria-label="Play or Pause Video">
             <svg id="Donemmynaija_playIcon" class="Donemmynaija_hidden" viewBox="0 0 24 24" width="30" height="30" fill="white">
@@ -46,126 +46,161 @@
       <!-- Track Header Info -->
       <header class="Donemmynaija_track_header">
         <h1 class="Donemmynaija_track_title">Yank</h1>
-        <p class="Donemmynaija_track_subtitle">Choose your preferred music service</p>
+        <p class="Donemmynaija_track_subtitle">Choose your preferred music service or boost streams (₦10,000 – ₦500,000)</p>
       </header>
 
-      <!-- Streaming Services List -->
-      <ul class="Donemmynaija_service_list">
+      <!-- Streaming Services & Campaign Pricing List -->
+      <ul class="Donemmynaija_service_list" id="Donemmynaija_serviceList">
 
         <!-- Stay Tuned -->
-        <li class="Donemmynaija_service_item">
-          <div class="Donemmynaija_service_brand">
-            <div class="Donemmynaija_icon_badge_wrap">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="4" width="20" height="16" rx="2"/>
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-              </svg>
-              <span class="Donemmynaija_notif_badge">1</span>
+        <li class="Donemmynaija_service_item Donemmynaija_stay_tuned_row">
+          <div class="Donemmynaija_service_top">
+            <div class="Donemmynaija_service_brand">
+              <div class="Donemmynaija_icon_badge_wrap">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+                <span class="Donemmynaija_notif_badge">1</span>
+              </div>
+              <span class="Donemmynaija_brand_text Donemmynaija_stay_tuned_text">Stay Tuned</span>
             </div>
-            <span class="Donemmynaija_brand_text Donemmynaija_stay_tuned_text">Stay Tuned</span>
+            <button type="button" class="Donemmynaija_action_btn" id="Donemmynaija_openSubscribeModal">Subscribe</button>
           </div>
-          <button type="button" class="Donemmynaija_action_btn" id="Donemmynaija_openSubscribeModal">Subscribe</button>
         </li>
 
         <!-- iTunes Store -->
-        <li class="Donemmynaija_service_item">
-          <div class="Donemmynaija_service_brand">
-            <span class="Donemmynaija_logo_box Donemmynaija_itunes_bg">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff">
-                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-              </svg>
-            </span>
-            <span class="Donemmynaija_brand_text">iTunes Store</span>
+        <li class="Donemmynaija_service_item" data-platform-key="itunes">
+          <div class="Donemmynaija_service_top">
+            <div class="Donemmynaija_service_brand">
+              <span class="Donemmynaija_logo_box Donemmynaija_itunes_bg">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+              </span>
+              <span class="Donemmynaija_brand_text">iTunes Store</span>
+            </div>
+            <a id="Donemmynaija_itunesLink" href="#" target="_blank" rel="noopener noreferrer" class="Donemmynaija_action_btn" data-platform="itunes">Download</a>
           </div>
-          <a id="Donemmynaija_itunesLink" href="#" target="_blank" rel="noopener noreferrer" class="Donemmynaija_action_btn" data-platform="itunes">Download</a>
+          <div class="Donemmynaija_promo_bar" id="Donemmynaija_promo_itunes"></div>
         </li>
 
         <!-- Apple Music -->
-        <li class="Donemmynaija_service_item">
-          <div class="Donemmynaija_service_brand">
-            <span class="Donemmynaija_logo_box Donemmynaija_apple_bg">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff">
-                <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
-              </svg>
-            </span>
-            <div class="Donemmynaija_apple_text_stack">
-              <span class="Donemmynaija_listen_on">Listen on</span>
-              <span class="Donemmynaija_brand_text">Apple Music</span>
+        <li class="Donemmynaija_service_item" data-platform-key="apple">
+          <div class="Donemmynaija_service_top">
+            <div class="Donemmynaija_service_brand">
+              <span class="Donemmynaija_logo_box Donemmynaija_apple_bg">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff">
+                  <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+                </svg>
+              </span>
+              <div class="Donemmynaija_apple_text_stack">
+                <span class="Donemmynaija_listen_on">Listen on</span>
+                <span class="Donemmynaija_brand_text">Apple Music</span>
+              </div>
             </div>
+            <a id="Donemmynaija_appleLink" href="#" target="_blank" rel="noopener noreferrer" class="Donemmynaija_action_btn" data-platform="apple">Play</a>
           </div>
-          <a id="Donemmynaija_appleLink" href="#" target="_blank" rel="noopener noreferrer" class="Donemmynaija_action_btn" data-platform="apple">Play</a>
+          <div class="Donemmynaija_promo_bar" id="Donemmynaija_promo_apple"></div>
         </li>
 
         <!-- TIDAL -->
-        <li class="Donemmynaija_service_item">
-          <div class="Donemmynaija_service_brand">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="#111">
-              <path d="M12 6l-3 3 3 3 3-3-3-3zm-6 0L3 9l3 3 3-3-3-3zm12 0l-3 3 3 3 3-3-3-3zm-6 6l-3 3 3 3 3-3-3-3z"/>
-            </svg>
-            <span class="Donemmynaija_brand_text Donemmynaija_tidal_text">T I D A L</span>
+        <li class="Donemmynaija_service_item" data-platform-key="tidal">
+          <div class="Donemmynaija_service_top">
+            <div class="Donemmynaija_service_brand">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="#111">
+                <path d="M12 6l-3 3 3 3 3-3-3-3zm-6 0L3 9l3 3 3-3-3-3zm12 0l-3 3 3 3 3-3-3-3zm-6 6l-3 3 3 3 3-3-3-3z"/>
+              </svg>
+              <span class="Donemmynaija_brand_text Donemmynaija_tidal_text">T I D A L</span>
+            </div>
+            <a id="Donemmynaija_tidalLink" href="#" target="_blank" rel="noopener noreferrer" class="Donemmynaija_action_btn" data-platform="tidal">Play</a>
           </div>
-          <a id="Donemmynaija_tidalLink" href="#" target="_blank" rel="noopener noreferrer" class="Donemmynaija_action_btn" data-platform="tidal">Play</a>
+          <div class="Donemmynaija_promo_bar" id="Donemmynaija_promo_tidal"></div>
         </li>
 
         <!-- Deezer -->
-        <li class="Donemmynaija_service_item">
-          <div class="Donemmynaija_service_brand">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="#A238FF">
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-            </svg>
-            <span class="Donemmynaija_brand_text Donemmynaija_deezer_text">DEEZER</span>
+        <li class="Donemmynaija_service_item" data-platform-key="deezer">
+          <div class="Donemmynaija_service_top">
+            <div class="Donemmynaija_service_brand">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="#A238FF">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              <span class="Donemmynaija_brand_text Donemmynaija_deezer_text">DEEZER</span>
+            </div>
+            <a id="Donemmynaija_deezerLink" href="#" target="_blank" rel="noopener noreferrer" class="Donemmynaija_action_btn" data-platform="deezer">Play</a>
           </div>
-          <a id="Donemmynaija_deezerLink" href="#" target="_blank" rel="noopener noreferrer" class="Donemmynaija_action_btn" data-platform="deezer">Play</a>
+          <div class="Donemmynaija_promo_bar" id="Donemmynaija_promo_deezer"></div>
         </li>
 
         <!-- Anghami -->
-        <li class="Donemmynaija_service_item">
-          <div class="Donemmynaija_service_brand">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2.2">
-              <path d="M12 21a9 9 0 1 0-9-9v9h9z"/>
-              <path d="M12 17a5 5 0 1 0-5-5v5h5z"/>
-            </svg>
-            <span class="Donemmynaija_brand_text Donemmynaija_anghami_text">anghami</span>
+        <li class="Donemmynaija_service_item" data-platform-key="anghami">
+          <div class="Donemmynaija_service_top">
+            <div class="Donemmynaija_service_brand">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2.2">
+                <path d="M12 21a9 9 0 1 0-9-9v9h9z"/>
+                <path d="M12 17a5 5 0 1 0-5-5v5h5z"/>
+              </svg>
+              <span class="Donemmynaija_brand_text Donemmynaija_anghami_text">anghami</span>
+            </div>
+            <a id="Donemmynaija_anghamiLink" href="#" target="_blank" rel="noopener noreferrer" class="Donemmynaija_action_btn" data-platform="anghami">Play</a>
           </div>
-          <a id="Donemmynaija_anghamiLink" href="#" target="_blank" rel="noopener noreferrer" class="Donemmynaija_action_btn" data-platform="anghami">Play</a>
+          <div class="Donemmynaija_promo_bar" id="Donemmynaija_promo_anghami"></div>
         </li>
 
         <!-- Boomplay -->
-        <li class="Donemmynaija_service_item">
-          <div class="Donemmynaija_service_brand">
-            <span class="Donemmynaija_logo_circle Donemmynaija_boomplay_bg">
-              <span class="Donemmynaija_boomplay_b">B</span>
-            </span>
-            <span class="Donemmynaija_brand_text Donemmynaija_boomplay_text">Boomplay</span>
+        <li class="Donemmynaija_service_item" data-platform-key="boomplay">
+          <div class="Donemmynaija_service_top">
+            <div class="Donemmynaija_service_brand">
+              <span class="Donemmynaija_logo_circle Donemmynaija_boomplay_bg">
+                <span class="Donemmynaija_boomplay_b">B</span>
+              </span>
+              <span class="Donemmynaija_brand_text Donemmynaija_boomplay_text">Boomplay</span>
+            </div>
+            <a id="Donemmynaija_boomplayLink" href="#" target="_blank" rel="noopener noreferrer" class="Donemmynaija_action_btn" data-platform="boomplay">Stream</a>
           </div>
-          <a id="Donemmynaija_boomplayLink" href="#" target="_blank" rel="noopener noreferrer" class="Donemmynaija_action_btn" data-platform="boomplay">Stream</a>
+          <div class="Donemmynaija_promo_bar" id="Donemmynaija_promo_boomplay"></div>
         </li>
 
         <!-- YouTube -->
-        <li class="Donemmynaija_service_item">
-          <div class="Donemmynaija_service_brand">
-            <span class="Donemmynaija_youtube_pill">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="#fff">
-                <path d="M8 5v14l11-7z"/>
-              </svg>
-            </span>
-            <span class="Donemmynaija_brand_text Donemmynaija_youtube_text">YouTube</span>
+        <li class="Donemmynaija_service_item" data-platform-key="youtube">
+          <div class="Donemmynaija_service_top">
+            <div class="Donemmynaija_service_brand">
+              <span class="Donemmynaija_youtube_pill">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="#fff">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </span>
+              <span class="Donemmynaija_brand_text Donemmynaija_youtube_text">YouTube</span>
+            </div>
+            <a id="Donemmynaija_youtubeLink" href="#" target="_blank" rel="noopener noreferrer" class="Donemmynaija_action_btn" data-platform="youtube">Play</a>
           </div>
-          <a id="Donemmynaija_youtubeLink" href="#" target="_blank" rel="noopener noreferrer" class="Donemmynaija_action_btn" data-platform="youtube">Play</a>
+          <div class="Donemmynaija_promo_bar" id="Donemmynaija_promo_youtube"></div>
         </li>
 
         <!-- Spotify -->
-        <li class="Donemmynaija_service_item">
-          <div class="Donemmynaija_service_brand">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="#1DB954">
-              <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.563.387-.857.207-2.35-1.434-5.305-1.76-8.786-.963-.335.077-.67-.133-.746-.469-.077-.336.132-.67.469-.746 3.809-.87 7.076-.496 9.713 1.115.293.18.386.563.207.856zm1.224-2.723c-.226.367-.706.482-1.072.257-2.687-1.652-6.785-2.131-9.965-1.166-.413.127-.848-.106-.973-.517-.125-.413.108-.848.52-.973 3.632-1.102 8.147-.568 11.234 1.328.366.226.48.707.256 1.071zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71c-.493.15-1.016-.128-1.166-.62-.149-.493.129-1.016.621-1.166 3.532-1.073 9.404-.865 13.115 1.338.445.264.59.837.327 1.282-.264.444-.838.59-1.282.325z"/>
-            </svg>
-            <span class="Donemmynaija_brand_text Donemmynaija_spotify_text">Spotify</span>
+        <li class="Donemmynaija_service_item" data-platform-key="spotify">
+          <div class="Donemmynaija_service_top">
+            <div class="Donemmynaija_service_brand">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="#1DB954">
+                <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.563.387-.857.207-2.35-1.434-5.305-1.76-8.786-.963-.335.077-.67-.133-.746-.469-.077-.336.132-.67.469-.746 3.809-.87 7.076-.496 9.713 1.115.293.18.386.563.207.856zm1.224-2.723c-.226.367-.706.482-1.072.257-2.687-1.652-6.785-2.131-9.965-1.166-.413.127-.848-.106-.973-.517-.125-.413.108-.848.52-.973 3.632-1.102 8.147-.568 11.234 1.328.366.226.48.707.256 1.071zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71c-.493.15-1.016-.128-1.166-.62-.149-.493.129-1.016.621-1.166 3.532-1.073 9.404-.865 13.115 1.338.445.264.59.837.327 1.282-.264.444-.838.59-1.282.325z"/>
+              </svg>
+              <span class="Donemmynaija_brand_text Donemmynaija_spotify_text">Spotify</span>
+            </div>
+            <a id="Donemmynaija_spotifyLink" href="#" target="_blank" rel="noopener noreferrer" class="Donemmynaija_action_btn" data-platform="spotify">Play</a>
           </div>
-          <a id="Donemmynaija_spotifyLink" href="#" target="_blank" rel="noopener noreferrer" class="Donemmynaija_action_btn" data-platform="spotify">Play</a>
+          <div class="Donemmynaija_promo_bar" id="Donemmynaija_promo_spotify"></div>
         </li>
 
       </ul>
+
+      <!-- Featured Releases & Audio Samples Section -->
+      <section class="Donemmynaija_demo_section" id="Donemmynaija_demoCatalogSection">
+        <div class="Donemmynaija_demo_header">
+          <h2 class="Donemmynaija_demo_heading">Featured Releases &amp; Audio Samples</h2>
+          <p class="Donemmynaija_demo_sub">Verified stream counts &amp; instant track sample playback</p>
+        </div>
+        <div class="Donemmynaija_demo_list" id="Donemmynaija_demoList"></div>
+      </section>
 
       <!-- Developer Credit Footer -->
       <footer class="Donemmynaija_dev_footer">
@@ -185,6 +220,21 @@
         <button type="submit" class="Donemmynaija_submit_btn">Notify Me</button>
       </form>
       <p class="Donemmynaija_form_feedback Donemmynaija_hidden" id="Donemmynaija_formFeedback">Thanks for subscribing!</p>
+    </div>
+  </div>
+
+  <!-- Campaign & Top-100 Boost Booking Modal -->
+  <div class="Donemmynaija_modal_backdrop Donemmynaija_hidden" id="Donemmynaija_campaignModal">
+    <div class="Donemmynaija_modal_box">
+      <button type="button" class="Donemmynaija_modal_close" id="Donemmynaija_closeCampaignBtn">&times;</button>
+      <h3 id="Donemmynaija_campaignTitle">Boost Campaign</h3>
+      <p id="Donemmynaija_campaignSummary">Select your campaign details below.</p>
+      <form id="Donemmynaija_campaignForm">
+        <input type="text" id="Donemmynaija_artistNameInput" placeholder="Artist or Track Name" value="Yank" required>
+        <input type="email" id="Donemmynaija_campaignEmailInput" placeholder="Your email for campaign invoice" required>
+        <button type="submit" class="Donemmynaija_submit_btn" id="Donemmynaija_confirmCampaignBtn">Book Campaign</button>
+      </form>
+      <p class="Donemmynaija_form_feedback Donemmynaija_hidden" id="Donemmynaija_campaignFeedback"></p>
     </div>
   </div>
 
