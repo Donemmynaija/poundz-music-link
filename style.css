@@ -1,0 +1,436 @@
+/* =========================================================
+   Software Developer: Donemmynaija Digital Broadcast
+   Project: Yank Smart Link Landing Page
+   ========================================================= */
+
+:root {
+  --Donemmynaija_card_width: 340px;
+  --Donemmynaija_header_bg: #262628;
+  --Donemmynaija_list_bg: #ffffff;
+  --Donemmynaija_border_color: #ececec;
+  --Donemmynaija_text_dark: #222222;
+  --Donemmynaija_text_muted: #666666;
+  --Donemmynaija_btn_border: #dcdcdc;
+  --Donemmynaija_btn_hover_bg: #222222;
+  --Donemmynaija_btn_hover_text: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.Donemmynaija_body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background-color: #12151f;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Top Half Blurred Ambient Background */
+.Donemmynaija_ambient_bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 460px;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(128, 43, 184, 0.55), transparent 50%),
+    radial-gradient(circle at 75% 25%, rgba(217, 130, 43, 0.65), transparent 55%),
+    linear-gradient(135deg, #0d1b3e 0%, #1c2841 60%, #2a2438 100%);
+  filter: blur(28px);
+  transform: scale(1.08);
+  z-index: 0;
+}
+
+/* Bottom Half White Backdrop */
+.Donemmynaija_body::after {
+  content: "";
+  position: fixed;
+  top: 450px;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 450px);
+  background: #ffffff;
+  z-index: 0;
+}
+
+.Donemmynaija_smart_link_wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--Donemmynaija_card_width);
+  margin: 18px auto 60px;
+  padding: 0 10px;
+}
+
+.Donemmynaija_smart_card {
+  width: 100%;
+  background: var(--Donemmynaija_list_bg);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* Top Video Stage */
+.Donemmynaija_cover_container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #0b0d14;
+  overflow: hidden;
+}
+
+.Donemmynaija_yt_embed_wrap,
+.Donemmynaija_yt_embed_wrap iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+}
+
+.Donemmynaija_cover_overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.Donemmynaija_play_circle {
+  pointer-events: auto;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.42);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.85;
+  transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+}
+
+.Donemmynaija_cover_container:hover .Donemmynaija_play_circle,
+.Donemmynaija_play_circle:focus {
+  opacity: 1;
+  transform: scale(1.06);
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.Donemmynaija_mute_pill {
+  pointer-events: auto;
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.Donemmynaija_mute_pill:hover {
+  background: rgba(0, 0, 0, 0.88);
+}
+
+.Donemmynaija_hidden {
+  display: none !important;
+}
+
+/* Dark Header Section */
+.Donemmynaija_track_header {
+  background-color: var(--Donemmynaija_header_bg);
+  color: #ffffff;
+  text-align: center;
+  padding: 18px 16px 20px;
+}
+
+.Donemmynaija_track_title {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  letter-spacing: 0.2px;
+}
+
+.Donemmynaija_track_subtitle {
+  font-size: 12px;
+  color: #cccccc;
+  font-weight: 400;
+}
+
+/* Service List */
+.Donemmynaija_service_list {
+  list-style: none;
+  background: var(--Donemmynaija_list_bg);
+}
+
+.Donemmynaija_service_item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--Donemmynaija_border_color);
+  transition: background-color 0.15s ease;
+}
+
+.Donemmynaija_service_item:hover {
+  background-color: #fafafa;
+}
+
+.Donemmynaija_service_item:last-child {
+  border-bottom: none;
+}
+
+.Donemmynaija_service_brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Brand Specific Styling */
+.Donemmynaija_icon_badge_wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.Donemmynaija_notif_badge {
+  position: absolute;
+  bottom: -3px;
+  right: -5px;
+  background: #c71585;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.Donemmynaija_stay_tuned_text {
+  font-size: 13px;
+  font-weight: 500;
+  color: #333;
+}
+
+.Donemmynaija_logo_box {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.Donemmynaija_itunes_bg {
+  background: linear-gradient(135deg, #d946ef, #9333ea);
+}
+
+.Donemmynaija_apple_bg {
+  background: linear-gradient(180deg, #fa576c, #fa233b);
+}
+
+.Donemmynaija_apple_text_stack {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.Donemmynaija_listen_on {
+  font-size: 9px;
+  font-weight: 600;
+  color: #333;
+}
+
+.Donemmynaija_brand_text {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--Donemmynaija_text_dark);
+}
+
+.Donemmynaija_tidal_text {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.Donemmynaija_deezer_text {
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.Donemmynaija_anghami_text {
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.3px;
+}
+
+.Donemmynaija_logo_circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.Donemmynaija_boomplay_bg {
+  background: #111111;
+}
+
+.Donemmynaija_boomplay_b {
+  color: #00e5ff;
+  font-weight: 800;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.Donemmynaija_boomplay_text {
+  font-weight: 800;
+  font-style: italic;
+}
+
+.Donemmynaija_youtube_pill {
+  background: #ff0000;
+  width: 26px;
+  height: 18px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.Donemmynaija_youtube_text {
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.Donemmynaija_spotify_text {
+  color: #1db954;
+  font-weight: 700;
+}
+
+/* Action Buttons (Play / Download / Stream / Subscribe) */
+.Donemmynaija_action_btn {
+  display: inline-block;
+  min-width: 82px;
+  text-align: center;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #444444;
+  background: #ffffff;
+  border: 1px solid var(--Donemmynaija_btn_border);
+  border-radius: 3px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.Donemmynaija_action_btn:hover {
+  background-color: var(--Donemmynaija_btn_hover_bg);
+  color: var(--Donemmynaija_btn_hover_text);
+  border-color: var(--Donemmynaija_btn_hover_bg);
+}
+
+/* Developer Credit Footer */
+.Donemmynaija_dev_footer {
+  text-align: center;
+  padding: 12px 16px;
+  font-size: 11px;
+  color: #777777;
+  background-color: #f9f9f9;
+  border-top: 1px solid var(--Donemmynaija_border_color);
+}
+
+/* Subscribe Modal */
+.Donemmynaija_modal_backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 16px;
+}
+
+.Donemmynaija_modal_box {
+  background: #fff;
+  width: 100%;
+  max-width: 320px;
+  padding: 24px 20px;
+  border-radius: 6px;
+  position: relative;
+  text-align: center;
+}
+
+.Donemmynaija_modal_close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: #666;
+}
+
+.Donemmynaija_modal_box h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: #111;
+}
+
+.Donemmynaija_modal_box p {
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 16px;
+}
+
+.Donemmynaija_modal_box input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.Donemmynaija_submit_btn {
+  width: 100%;
+  padding: 10px;
+  background: #222;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.Donemmynaija_submit_btn:hover {
+  background: #000;
+}
+
+.Donemmynaija_form_feedback {
+  margin-top: 10px;
+  color: #1db954 !important;
+  font-weight: 600;
+}
